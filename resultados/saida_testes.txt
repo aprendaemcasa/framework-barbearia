@@ -1,0 +1,14 @@
+[  OK  ] 01 - AVL mantém altura logarítmica com inserção ordenada
+[  OK  ] 02 - AVL: remoções preservam a ordem e o intervalo
+[  OK  ] 03 - Tabela hash redimensiona e mantém alfa <= 0,75
+[  OK  ] 04 - Grafo: BFS, DFS, Dijkstra e top-k
+[  OK  ] 05 - Ordenações iguais ao qsort (crescente e decrescente)
+[  OK  ] 06 - Merge sort é estável
+[  OK  ] 07 - Busca binária, limites e busca linear
+[  OK  ] 08 - Colecao: CRUD e rejeição de chave duplicada
+[  OK  ] 09 - Colecao: índices consistentes após update/delete
+[  OK  ] 10 - Barbearia: conflito de horário
+[  OK  ] 11 - Barbearia: remarcação e exclusão
+[  OK  ] 12 - Barbearia: grafos e recomendações
+
+12 de 12 testes passaram.

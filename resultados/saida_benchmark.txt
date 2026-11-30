@@ -1,0 +1,43 @@
+Benchmark do framework (semente 2026)
+
+(i) Busca por chave única - tempo médio por busca (ns)
+         n          lista        AVL       hash alt.AVL    alfa   balde
+      1000          959.3      102.8        8.5      12    0.49       2
+     10000         7976.1      156.2        9.5      16    0.61       1
+     50000        36230.5      293.0       14.3      19    0.38       1
+    100000        70245.1      401.0       28.8      20    0.38       1
+   1000000       781818.8     1732.9       63.2      24    0.48       1
+
+(ii) Altura com inserção em ordem crescente
+       n  BST simples        AVL
+     100          100          7
+     500          500          9
+    1000         1000         10
+    2000         2000         11
+    5000         5000         13
+   10000        10000         14
+
+(iii) Ordenação por valor do atendimento (ms)
+       n   insertion        heap       merge       quick    qsort(C)
+    1000        0.47        0.09        0.06        0.07        0.06
+    5000       11.42        0.72        0.46        0.43        0.47
+   10000       47.33        1.63        1.05        0.98        1.05
+   50000     2113.65       11.88        6.95        6.25        6.81
+  100000    10249.26       28.64       14.48       13.50       14.42
+
+(iv) Busca em vetor ordenado - tempo médio (ns)
+         n         linear   binária      ganho
+      1000          742.1       72.4        10x
+     10000         7566.2      103.2        73x
+    100000        76801.3      145.1       529x
+   1000000       915739.3      347.9      2632x
+
+(v) Cenário real: 100000 agendamentos, 20 profissionais
+  Inserção (hash + 2 índices AVL)              1.52 µs
+  Agenda prof./dia - intervalo na AVL          1.30 µs  (média de 13.7 atendimentos)
+  Agenda prof./dia - varredura completa      542.09 µs
+  Ganho do índice                               418x
+  Remoção (hash + índices)                     2.51 µs
+  Altura do índice composto: 20
+
+Resultados gravados em resultados.csv (soma de controle 42029)

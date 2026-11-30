@@ -1,0 +1,69 @@
+=== Sistema de Gestão de Barbearia / Salão de Beleza (framework em C) ===
+
+[CREATE] Cadastros
+  8 serviços, 3 profissionais, 6 clientes
+  Chave duplicada -> Cliente #1 já existe
+  Dado inválido -> Telefone inválido: 9999-0000
+  9 agendamentos registrados
+
+Tentativa de agendamento em horário ocupado
+  Bloqueado -> Horário indisponível: conflito com agendamento #1 (08:00 - 08:50)
+
+[UPDATE] Atualizações
+  Telefone de Diego atualizado: (99) 99444-0000
+  Agendamento #5 remarcado para 10:00 (índices reindexados)
+  Agendamento #9 cancelado
+  Agendamentos #7, #1, #3 e #5 concluídos (grafos atualizados)
+
+Agenda de 30/11/2026 (intervalo na árvore AVL)
+  08:00-08:50 Carlos Lima    Rafael Costa  CORTE+BARBA       R$   60.00  concluido
+  08:30-10:00 Juliana Rocha  Ana Beatriz   PROG              R$  120.00  agendado
+  09:00-09:30 Carlos Lima    Bruno Alves   CORTE             R$   35.00  concluido
+  09:00-10:25 Patrícia Melo  Ana Clara     MANI+PEDI         R$   65.00  agendado
+  10:00-11:05 Carlos Lima    Diego Santos  CORTE+BARBA+SOBR  R$   75.00  concluido
+  10:30-11:10 Juliana Rocha  Camila Dias   HIDR              R$   45.00  agendado
+
+Agenda de Carlos Lima em 30/11 (índice composto profissional + horário)
+  08:00-08:50 Carlos Lima    Rafael Costa  CORTE+BARBA       R$   60.00  concluido
+  09:00-09:30 Carlos Lima    Bruno Alves   CORTE             R$   35.00  concluido
+  10:00-11:05 Carlos Lima    Diego Santos  CORTE+BARBA+SOBR  R$   75.00  concluido
+
+Busca por prefixo do nome 'Ana' (índice AVL)
+  #2 Ana Beatriz - (99) 98222-3344
+  #6 Ana Clara - (99) 98666-7788
+
+Busca por chave (tabela hash): serviço 'HIDR'
+  Hidratação capilar - R$ 45.00 - 40 min
+
+Serviços entre R$ 30 e R$ 45 (intervalo no índice de preço)
+  R$  30.00  Manicure
+  R$  35.00  Corte de cabelo
+  R$  35.00  Pedicure
+  R$  40.00  Pigmentação de barba
+  R$  45.00  Hidratação capilar
+
+Clientes em ordem alfabética (percurso in-order da AVL)
+  Ana Beatriz
+  Ana Clara
+  Bruno Alves
+  Camila Dias
+  Diego Santos
+  Rafael Costa
+
+Serviços por duração - quick sort + busca binária (40 min)
+  40 min -> ['Hidratação capilar', 'Manicure']
+
+[DELETE] Exclusões
+  Remover Bruno -> Cliente #3 possui 1 agendamento(s) em aberto
+  Cliente #7 removido; total de clientes: 6
+
+Relatórios
+  Faturamento nov-dez: R$ 520.00 em 8 atendimentos
+   Carlos Lima     R$  290.00
+   Juliana Rocha   R$  165.00
+   Patrícia Melo   R$   65.00
+
+Recomendações (grafo)
+  Profissional preferido de Rafael: Carlos Lima (2 atendimentos)
+  Quem faz CORTE também costuma levar: [('Barba completa', 3), ('Design de sobrancelha', 1)]
+  Clientes na rede do Carlos (BFS): ['Diego Santos', 'Bruno Alves', 'Rafael Costa']
